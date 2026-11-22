@@ -1,4 +1,3 @@
-import AmulsarChat from './AmulsarChat.jsx';
 import Admin from './Admin.jsx';
 import React,{useEffect,useState,useRef} from 'react';
 import {Routes,Route,Link,useLocation,useParams} from 'react-router-dom';
@@ -21,7 +20,19 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 const date=d=>new Intl.DateTimeFormat('hy-AM',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00'));
 function Header({themeMode,setThemeMode}){const[open,setOpen]=useState(false);const location=useLocation();useEffect(()=>{setOpen(false)},[location.pathname]);const links=[['/news','Լուրեր և միջոցառումներ'],['/map','Քարտեզ'],['/learn','Իմանալ'],['/documents','Փաստաթղթեր'],['/timeline','Ժամանակացույց']];return <header className="header"><div className="container nav-inner"><Link to="/" className="brand"><img src="/logo.svg" alt="Ամուլսարի լոգո"/><span><b>ԱՄՈՒԼՍԱՐՆ</b><small>ԱՌԱՆՑ ՀԱՆՔԻ · ՇԱՐԺՈՒՄ</small></span></Link><nav className={open?'nav-links open':'nav-links'} aria-label="Գլխավոր մենյու">{links.map(([to,name])=><Link key={to} className={location.pathname===to?'active':''} to={to}>{name}</Link>)}<Link to="/news" className="nav-cta">Ի՞նչ է կատարվում <span>↗</span></Link></nav><div className="nav-actions"><SiteMusic/><div className="theme-switch" role="group" aria-label="Կայքի գունային ռեժիմ">{[['auto','Ավտոմատ','◐'],['light','Լուսավոր','☀'],['dark','Մութ','☾']].map(([value,label,symbol])=><button key={value} type="button" className={themeMode===value?'selected':''} title={label} aria-label={label} aria-pressed={themeMode===value} onClick={()=>setThemeMode(value)}>{symbol}<span className="theme-label">{label}</span></button>)}</div><button className={open?'menu-button opened':'menu-button'} aria-label={open?'Փակել մենյուն':'Բացել մենյուն'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span/><span/></button></div></div></header>}
 function Empty({type}){return <div className="empty"><span className="empty-icon">✳</span><p className="empty-title">Առայժմ հաստատված {type} չկան</p><p>Այս բաժինը կթարմացվի, երբ հրապարակվեն ստուգված տեղեկություններ։</p></div>}
-function Events({limit}){const list=[...events].filter(x=>x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,limit||1000);return list.length?<div className="stack">{list.map(x=><article className="event" key={x.id}><div className="event-date"><b>{new Date(x.date+'T12:00:00').getDate()}</b><span>{new Intl.DateTimeFormat('hy-AM',{month:'short'}).format(new Date(x.date+'T12:00:00'))}</span></div><div><div className="tag">ԱՌԱՋԻԿԱ ՄԻՋՈՑԱՌՈՒՄ</div><h3>{x.title}</h3><p>{x.location} {x.time?'· '+x.time:''}</p><p>{x.description}</p>{x.sourceUrl&&<a className="text-link" href={x.sourceUrl} target="_blank" rel="noreferrer">Սկզբնաղբյուր ↗</a>}</div></article>)}</div>:<Empty type="միջոցառումներ"/>}
+function Events({limit}){
+ const isCampaign=x=>x.type==='campaign'&&x.status==='active';
+ const list=[...events].filter(x=>isCampaign(x)||x.date>=today()).sort((a,b)=>Number(isCampaign(b))-Number(isCampaign(a))||(a.date||'').localeCompare(b.date||'')).slice(0,limit||1000);
+ return list.length?<div className="stack">{list.map(x=><article className="event" key={x.id}>
+  <div className="event-date">{isCampaign(x)?<b aria-hidden="true">🏔</b>:<><b>{new Date(x.date+'T12:00:00').getDate()}</b><span>{new Intl.DateTimeFormat('hy-AM',{month:'short'}).format(new Date(x.date+'T12:00:00'))}</span></>}</div>
+  <div><div className="tag">{isCampaign(x)?'ԸՆԹԱՑԻԿ ԱՐՇԱՎ':'ԱՌԱՋԻԿԱ ՄԻՋՈՑԱՌՈՒՄ'}</div><h3>{x.title}</h3>
+   {(x.location||x.time)&&<p>{x.location}{x.time?' · '+x.time:''}</p>}
+   {x.description.split('\n\n').map((paragraph,i)=><p key={i} style={{whiteSpace:'pre-line'}}>{paragraph}</p>)}
+   {x.registrationUrl&&<p><a className="button dark" href={x.registrationUrl} target="_blank" rel="noopener noreferrer">Լրացնել հայտադիմումը</a></p>}
+   {x.sourceUrl&&<a className="text-link" href={x.sourceUrl} target="_blank" rel="noopener noreferrer">Սկզբնաղբյուր ↗</a>}
+  </div>
+ </article>)}</div>:<Empty type="միջոցառումներ"/>
+}
 function News({limit}){const list=[...news].filter(x=>x.verificationStatus==='verified'||x.verificationStatus==='false').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,limit||1000);return list.length?<div className="stack">{list.map(x=><article className="news-item" key={x.id}><small>{date(x.date)}{x.sourceName&&' · '+x.sourceName}</small><h3>{x.title}</h3><div className="news-tags">{x.verificationStatus==='false'&&<span className="false-news-badge">ԿԵՂԾ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ</span>}</div><p>{x.summary}</p>{x.sourceUrl&&<a className="text-link" href={x.sourceUrl} target="_blank" rel="noreferrer">Կարդալ աղբյուրը ↗</a>}</article>)}</div>:<Empty type="նորություններ"/>}
 function MapResize({fullscreen}){const map=useMap();useEffect(()=>{const t=setTimeout(()=>map.invalidateSize(),100);return()=>clearTimeout(t)},[fullscreen,map]);return null}
 const researchLayers=[{id:'mine',label:'Հանքային օբյեկտներ',icon:'◆',color:'#9e4b36'},{id:'water',label:'Ջրային համակարգ',icon:'≈',color:'#287caa'}];
