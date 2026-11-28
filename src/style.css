@@ -2,6 +2,7 @@
     font-family: Noto Sans Armenian,system-ui,sans-serif;
     color: #342c28;
     background: #fcfaf5;
+    color-scheme: light;
     font-synthesis: none;
     font-optical-sizing: auto
 }
@@ -1301,6 +1302,16 @@ a:focus-visible,button:focus-visible {
 }
 
 :root[data-theme=dark] {
+    --surface: #1d3039;
+    --card: #1d3039;
+    --surface-raised: #293f49;
+    --text: #e8e9e0;
+    --text-muted: #bccbc9;
+    --border: #526a74;
+    --line: #526a74;
+    --accent: #a5d4bc;
+    --accent-ink: #102c21;
+    --danger: #ffb7ae;
     color-scheme: dark;
     background: #111c23;
     color: #e8e9e0
@@ -4991,3 +5002,99 @@ svg.leaflet-zoom-animated {
 .amulsar-chat-error{padding:0 20px;color:#a33}
 .amulsar-chat-loading{opacity:.7;font-size:13px}
 @media(max-width:600px){.amulsar-chat-heading{padding:18px}.amulsar-chat-log{height:380px;padding:14px}.amulsar-chat-form{padding:12px}.amulsar-chat-form button{padding:0 12px}}
+
+
+/* Shared dark surfaces for components added after the original theme. */
+[data-theme=dark] :is(.amulsar-chat,.amulsar-ai,.research-map) {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+[data-theme=dark] :is(.amulsar-chat-heading,.amulsar-chat-log,.amulsar-chat-form,.amulsar-ai-heading,.amulsar-ai-form) {
+    border-color: var(--border);
+}
+[data-theme=dark] :is(.amulsar-chat-suggestions button,.amulsar-ai-suggestions button,.amulsar-ai-sources a) {
+    background: var(--surface-raised);
+    color: var(--text);
+    border-color: var(--border);
+}
+[data-theme=dark] :is(.amulsar-chat-suggestions button,.amulsar-ai-suggestions button,.amulsar-ai-sources a):hover {
+    background: #35534f;
+    border-color: var(--accent);
+}
+[data-theme=dark] :is(.amulsar-chat-bubble,.amulsar-ai-bubble) {
+    background: var(--surface-raised);
+    color: var(--text);
+}
+[data-theme=dark] :is(.amulsar-chat-message,.amulsar-ai-message).user :is(.amulsar-chat-bubble,.amulsar-ai-bubble) {
+    background: #315449;
+}
+[data-theme=dark] :is(.amulsar-chat-form input,.amulsar-ai-form textarea,.research-search) {
+    background: #14252d;
+    color: var(--text);
+    border-color: var(--border);
+    caret-color: var(--accent);
+}
+[data-theme=dark] :is(input,textarea)::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+[data-theme=dark] :is(.amulsar-chat-form button,.amulsar-ai-form button) {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+[data-theme=dark] :is(.amulsar-chat-note,.amulsar-ai-note,.amulsar-chat-loading,.amulsar-ai-thinking,.amulsar-ai-heading p,.amulsar-chat-heading p) {
+    color: var(--text-muted);
+    opacity: 1;
+}
+[data-theme=dark] :is(.amulsar-chat-error,.amulsar-ai-error) { color: var(--danger); }
+[data-theme=dark] :is(.amulsar-chat-sources a,.amulsar-ai-symbol,.research-selected a,.research-doc-grid a,.mine-facts-links a,.imagery-tabs button.selected) { color: var(--accent); }
+[data-theme=dark] :is(.research-sidebar,.mine-facts-grid article) { background: #162831; }
+[data-theme=dark] :is(.research-map-layout,.research-sidebar,.research-library,.research-doc-grid article,.research-base button,.research-map-legend,.mine-facts,.mine-facts-grid article,.source-table th,.source-table td,.pdf-viewer,.pdf-unavailable) { border-color: var(--border); }
+[data-theme=dark] :is(.research-places button span,.mine-facts-grid b,.timeline article>span) { color: #efcaa0; }
+[data-theme=dark] :is(.pdf-viewer,.research-selected,.research-map-legend) { background: var(--surface); }
+
+/* Keep map controls dark, including the fullscreen and layer controls. */
+[data-theme=dark] .map-frame {
+    --map-control-bg: #1d3039;
+    --map-control-border: #526a74;
+    --map-control-ink: #e8e9e0;
+    --map-control-shadow: 0 2px 12px #0005;
+}
+[data-theme=dark] :is(.map-expand,.simple-map-layers,.leaflet-control-layers,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-tooltip) {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+[data-theme=dark] .map-frame .simple-map-layers :is(button.active,button:hover:not(.active),.map-3d-link:hover),
+[data-theme=dark] .map-frame>.map-expand:hover { background: #35534f; color: var(--text); }
+[data-theme=dark] .map-frame .simple-map-layers .map-3d-link { color: var(--accent); border-color: var(--border); }
+[data-theme=dark] :is(.leaflet-container .leaflet-control-attribution,.leaflet-control-scale-line) { background: #14252deb; color: var(--text-muted); text-shadow: none; }
+[data-theme=dark] .leaflet-container :is(.leaflet-control-attribution a,.mining-popup a) { color: var(--accent); }
+[data-theme=dark] .mining-popup small { color: var(--text-muted); }
+[data-theme=dark] .leaflet-tooltip-top:before { border-top-color: var(--surface); }
+[data-theme=dark] .leaflet-tooltip-bottom:before { border-bottom-color: var(--surface); }
+[data-theme=dark] .leaflet-tooltip-left:before { border-left-color: var(--surface); }
+[data-theme=dark] .leaflet-tooltip-right:before { border-right-color: var(--surface); }
+
+/* Preserve the learning cards' colors with darker shades. */
+[data-theme=dark] .learn-mosaic .learn-card { color: var(--text)!important; }
+[data-theme=dark] .learn-mosaic :is(.learn-card-0,.learn-card-4,.learn-card-6) { background: #29453e!important; }
+[data-theme=dark] .learn-mosaic :is(.learn-card-1,.learn-card-5) { background: #494031!important; }
+[data-theme=dark] .learn-mosaic .learn-card-2 { background: #2c4351!important; }
+[data-theme=dark] .learn-mosaic :is(.learn-card-3,.learn-card-8) { background: #4b3535!important; }
+[data-theme=dark] .learn-mosaic .learn-card-7 { background: #44384b!important; }
+
+/* Admin search and the Telegram editor use the same dark palette. */
+[data-theme=dark] .admin-wrap { --admin-line: var(--admin-border); }
+[data-theme=dark] .admin-wrap :is(.admin-alert,.admin-notice) { background: #4b292c; color: #ffd2d2; }
+[data-theme=dark] .admin-wrap .admin-notice { background: #234638; color: #d3f2dc; }
+[data-theme=dark] .admin-wrap .admin-card-actions .admin-approve { background: #234638!important; color: #d3f2dc!important; }
+[data-theme=dark] .admin-wrap .admin-card-actions .admin-reject { background: #4b3030!important; color: #ffd2c9!important; }
+[data-theme=dark] .admin-wrap .admin-status { background: #4a3c26!important; color: #f6d59d!important; }
+[data-theme=dark] .admin-wrap .admin-status.verified { background: #234638!important; color: #d3f2dc!important; }
+[data-theme=dark] .admin-wrap .admin-status.false { background: #4b292c!important; color: #ffd2d2!important; }
+[data-theme=dark] .tg-editor { background: #14252d; color: var(--text); border-color: var(--border); }
+[data-theme=dark] .tg-editor a { color: #9dd8ff; }
+[data-theme=dark] .tg-editor :is(pre,tg-spoiler) { background: var(--surface-raised); }
+[data-theme=dark] :is(a,button,input,textarea,select,[contenteditable]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
