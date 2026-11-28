@@ -126,7 +126,7 @@ export default async function handler(req,res){
     if(result.title.length<8||result.title.length>150||result.summary.length<35||result.summary.length>650)continue;
     const key=normalized(result.title);if(acceptedKeys.some(k=>k===key||k.includes(key)||key.includes(k)))continue;
     acceptedKeys.push(key);
-    accepted.push({id:crypto.randomUUID(),title:result.title,date:x.date,summary:result.summary,sourceUrl:x.url,sourceName:x.publisher,sourceType:kind(x.publisher),originalTitle:x.title,verificationStatus:'unverified',telegramDraft:'📰 <b>'+result.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</b>\\n\\n'+result.summary.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),generatedByAI:true,discoveredAt:new Date().toISOString()});
+    accepted.push({id:crypto.randomUUID(),title:result.title,date:x.date,summary:result.summary,sourceUrl:x.url,sourceName:x.publisher,sourceType:kind(x.publisher),originalTitle:x.title,verificationStatus:'unverified',sitePublishedAt:new Date().toISOString(),telegramDraft:'📰 <b>'+result.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</b>\\n\\n'+result.summary.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),generatedByAI:true,discoveredAt:new Date().toISOString()});
     if(accepted.length>=MAX_NEW)break;
    }
   }
@@ -137,7 +137,7 @@ export default async function handler(req,res){
    const titles=new Set(list.map(x=>normalized(x.title)));
    const fresh=accepted.filter(x=>!urls.has(x.sourceUrl)&&!titles.has(normalized(x.title)));
    if(!fresh.length)return res.status(200).json({ok:true,added:0});
-   try{await gh('PUT',{message:'Publish multi-source AI news (unverified)',content:enc(JSON.stringify([...fresh,...list],null,2)+'\n'),sha:latest.sha,branch:'main'});return res.status(200).json({ok:true,added:fresh.length,feedsOk:feeds.length-failures.length,feedsFailed:failures.length,reviewed:queue.length,sourceStats})}
+   try{await gh('PUT',{message:'Auto-publish multi-source AI news',content:enc(JSON.stringify([...fresh,...list],null,2)+'\n'),sha:latest.sha,branch:'main'});return res.status(200).json({ok:true,added:fresh.length,feedsOk:feeds.length-failures.length,feedsFailed:failures.length,reviewed:queue.length,sourceStats})}
    catch(e){if(!String(e).includes('409')&&!String(e).includes('422')||attempt===2)throw e}
   }
  }catch(e){console.error('News cron failed',e);return res.status(500).json({error:'News collection failed'})}

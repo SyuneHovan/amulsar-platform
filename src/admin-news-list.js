@@ -4,7 +4,10 @@ export function selectNews(items,{filter='pending',query='',sort='newest'}={}){
  const terms=normalize(query).split(/\s+/).filter(Boolean);
  return items.filter(item=>{
   const status=item.verificationStatus;
-  if(filter!=='all'&&(filter==='pending'?status==='verified'||status==='false':status!==filter))return false;
+  const published=Boolean(item.sitePublishedAt)||status==='verified';
+  if(filter==='pending'&&(published||status==='false'))return false;
+  if(filter==='published'&&(!published||status==='false'))return false;
+  if(!['all','pending','published'].includes(filter)&&status!==filter)return false;
   const text=normalize([item.title,item.originalTitle,item.summary,item.sourceName,item.sourceUrl,item.date].filter(Boolean).join(' '));
   return terms.every(term=>text.includes(term));
  }).sort((a,b)=>{
