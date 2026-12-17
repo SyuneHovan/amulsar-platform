@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/quiz",
+      "destination": "/quiz/q/4",
+      "permanent": false
+    },
+    {
+      "source": "/quiz/:path((?!q/4$|login$|signup$|assets/|api/(?:auth|solo)$).*)",
+      "destination": "/quiz/q/4",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/game",
