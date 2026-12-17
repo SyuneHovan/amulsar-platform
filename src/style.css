@@ -5098,3 +5098,14 @@ svg.leaflet-zoom-animated {
 [data-theme=dark] .tg-editor a { color: #9dd8ff; }
 [data-theme=dark] .tg-editor :is(pre,tg-spoiler) { background: var(--surface-raised); }
 [data-theme=dark] :is(a,button,input,textarea,select,[contenteditable]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.game-card p {
+    margin: 8px 0 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: .78
+}
+
+.game-card h3 {
+    margin: 18px 0 0
+}

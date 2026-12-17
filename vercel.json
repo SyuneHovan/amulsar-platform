@@ -9,6 +9,14 @@
       "destination": "/game.html"
     },
     {
+      "source": "/quiz",
+      "destination": "https://hartsakhagh.vercel.app/quiz"
+    },
+    {
+      "source": "/quiz/:path*",
+      "destination": "https://hartsakhagh.vercel.app/quiz/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
